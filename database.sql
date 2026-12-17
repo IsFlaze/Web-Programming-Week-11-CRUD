@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS crud_laundry CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE crud_laundry;
+
+CREATE TABLE IF NOT EXISTS transaksi (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  masuk DATE NOT NULL,
+  keluar DATE NOT NULL,
+  nama_konsumen VARCHAR(25) NOT NULL,
+  berat INT NOT NULL,
+  kategori VARCHAR(25) NOT NULL,
+  status VARCHAR(20) DEFAULT 'Belum Diambil',
+  diambil DATE DEFAULT NULL,
+  harga_satuan INT NOT NULL,
+  harga_total INT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(25) NOT NULL,
+  password VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
